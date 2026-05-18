@@ -117,7 +117,8 @@ func Start(ctx context.Context) (err error) {
 		domains.AutoRenewSSL(ctx)
 	})
 
-	gtimer.Add(1*time.Minute, func() {
+	//gtimer.Add(1*time.Minute, func() {
+	gtimer.Add(10*time.Second, func() {
 		//gtimer.Add(5*time.Second, func() {
 		batch_mail.ProcessApiMailQueueWithLock(ctx)
 	})
